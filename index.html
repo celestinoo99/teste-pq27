@@ -54,6 +54,7 @@ button:disabled{opacity:.5;cursor:default}
 #como{width:100%;font-size:15px;line-height:1.35}
 #bTapa{position:absolute;right:20px;bottom:150px;width:104px;height:104px;border-radius:50%;background:var(--peteca);color:#fff;font-size:26px;touch-action:none;padding:0}
 #cena{touch-action:none}
+#versao{color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 3px #000a}
 #diag{font-size:14px}#diagJ{position:absolute;left:16px;bottom:84px;font-size:12px;line-height:1.35;color:#fff;text-shadow:0 1px 3px #000c,0 0 6px #000a;width:clamp(150px,20vw,260px)}#diagJ:empty{display:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input{-webkit-user-select:text;user-select:text}
 #hud,#hud button{touch-action:none}
@@ -110,6 +111,7 @@ ol{margin:0;padding-left:1.3em}
   <button class="p" id="bJogarAgora">Jogar agora</button>
   <div class="dois"><button id="bDes">Desafios</button><button id="bRec">Meu desempenho</button></div>
   <form id="fCod"><label for="cod">É a câmera? Código <input id="cod" size="6" maxlength="5" autocomplete="off" autocapitalize="characters"></label><button>Entrar</button></form>
+  <p id="versao">Versão 10</p>
 </div></main>
 
 <section id="config" class="tela" hidden><div class="painel">
@@ -125,6 +127,8 @@ ol{margin:0;padding-left:1.3em}
   <div class="linha"><select id="nivel" hidden><option>0</option><option>1</option><option>2</option></select>
     <label>Quadra <select id="quadra"><option value="clube">Clube</option><option value="praia">Areia de praia</option></select></label>
     <label>Até <select id="pontos"><option>5</option><option selected>7</option><option>12</option></select> pontos</label>
+    <label>Com câmera, o boneco <select id="mov"><option value="passos">segue meus passos</option><option value="auto">corre sozinho, só dou o tapa</option><option value="corpo">segue o piso que eu marcar</option></select></label>
+    <label>Meu espaço <select id="esp"><option value="2.7">pequeno (1 passo para cada lado)</option><option value="1.8">médio (2 passos)</option><option value="1.15">grande</option></select></label>
     <label>Peteca <select id="ritmo"><option value="1.2">Calma</option><option value="1.55" selected>Normal</option><option value="1.9">Rápida</option></select></label>
     <label>Visual <select id="qual"><option value="auto">Automático</option><option value="2">Alto</option><option value="1">Médio</option><option value="0">Leve</option><option value="-1">TV box</option></select></label></div>
   <div class="modos"><button class="p" id="bCel">Celular como câmera<small>Jogue com o corpo, lendo um QR code</small></button><button id="bWeb">Câmera deste aparelho<small>Jogue com o corpo, pela webcam</small></button><button id="bMouse">Mouse e teclado<small>Sem câmera</small></button></div>
@@ -137,7 +141,7 @@ ol{margin:0;padding-left:1.3em}
 <section id="parear" class="tela" hidden><div class="painel">
   <h2>Conecte o celular</h2>
   <div id="qrw"><div id="qr"></div><div style="display:grid;gap:12px">
-    <ol><li>Aponte a câmera do celular para o QR code e abra o link.</li><li>Permita o uso da câmera.</li><li>Apoie o celular deitado, perto da TV ou do PC, a uns 3 metros de você, mostrando da cabeça aos pés.</li></ol>
+    <ol><li>Aponte a câmera do celular para o QR code e abra o link.</li><li>Permita o uso da câmera.</li><li>Apoie o celular deitado, perto da TV ou do PC, a uns 2 ou 3 metros de você, mostrando pelo menos da cabeça até a cintura.</li></ol>
     <p>Ou abra este site no celular e digite o código:</p><div id="codigo" class="num"></div></div></div>
   <p id="pst" role="status">Abrindo a sala…</p>
   <p id="pfile" class="aviso" hidden>Este arquivo foi aberto direto do computador, e o celular não consegue acessá-lo. Publique em um endereço https (GitHub Pages, por exemplo) e abra por lá.</p>
@@ -145,12 +149,13 @@ ol{margin:0;padding-left:1.3em}
 </div></section>
 
 <section id="marcar" class="tela" hidden><div class="painel">
-  <h2>Marque o piso e a altura</h2>
+  <h2 id="mTit">Marque o piso e a altura</h2>
+  <p id="mAuto" hidden>Fiquem em pé de frente para o celular, a uns 2 metros, aparecendo pelo menos da cabeça até a cintura. O boneco corre sozinho até a peteca: <b>é só dar o tapa quando o anel branco fechar.</b></p>
   <p id="dedo" hidden><b>Sem mouse?</b> Marque o piso com o dedo, na tela do celular.</p>
-  <p><b>Piso:</b> arraste com o mouse para desenhar a área amarela no chão e puxe os cantos para encaixar. <b>Altura:</b> clique em Medir altura e siga a mensagem: braços levantados no fundo da quadra, depois venha andando até a rede. A alça vermelha serve para ajuste fino.</p>
+  <p id="mPiso"><b>Piso:</b> arraste com o mouse para desenhar a área amarela no chão e puxe os cantos para encaixar. <b>Altura:</b> clique em Medir altura e siga a mensagem: braços levantados no fundo da quadra, depois venha andando até a rede. A alça vermelha serve para ajuste fino.</p>
   <canvas id="area" width="640" height="360"></canvas>
   <div class="linha"><span class="chk" id="c1">Procurando seu corpo…</span><span class="chk" id="c2">Pés fora do piso</span><span class="chk" id="c3">Altura ainda não medida</span><span class="chk" id="c4">Teste: dê um tapa no ar</span>
-   <label>Câmera <select id="lado"><option value="1">na minha frente</option><option value="-1">atrás de mim</option></select></label></div>
+   <label id="mLado">Câmera <select id="lado"><option value="1">na minha frente</option><option value="-1">atrás de mim</option></select></label></div>
   <div class="linha"><button class="p" id="bJogar" disabled>Começar o jogo</button><button id="bMede" disabled>Medir altura</button><button class="volta">Voltar</button><span id="mst" role="status"></span></div>
   <p id="diag"></p>
 </div></section>
@@ -186,7 +191,7 @@ ol{margin:0;padding-left:1.3em}
   if(!window.RTCPeerConnection&&!window.webkitRTCPeerConnection){telaVelha('Este navegador é antigo demais','Ele não consegue se conectar ao celular. Instale o Chrome atualizado.');return}
   telaVelha('Carregando o Petequinha…','Modo para aparelhos mais antigos. Pode levar até um minuto na primeira vez.');
   window.addEventListener('error',function(e){if(!pronto&&/tv\.js/.test(e.filename||''))telaVelha('Não consegui abrir o jogo aqui','Tire uma foto desta tela. Erro: '+e.message+' (linha '+e.lineno+':'+e.colno+')')});
-  document.addEventListener('DOMContentLoaded',function(){var k=document.createElement('script');k.src='tv.js?4';k.onerror=function(){telaVelha('Falta um arquivo','O arquivo tv.js não está junto do index.html no GitHub.')};document.body.appendChild(k)});
+  document.addEventListener('DOMContentLoaded',function(){var k=document.createElement('script');k.src='tv.js?10';k.onerror=function(){telaVelha('Falta um arquivo','O arquivo tv.js não está junto do index.html no GitHub.')};document.body.appendChild(k)});
 })()</script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
@@ -210,9 +215,9 @@ let teclado=TV||COMPAT;const mostra=t=>{for(const i of TELAS)$(i).hidden=i!==t;i
    Quadra em metros. Você joga em z>0 (perto da tela), a IA em z<0, rede em z=0. */
 const W=2.75, L=7.5, REDE=2.24, G=8;
 const NIVEIS=[ // vooIA: tempo da peteca no ar; alc: alcance da mão (câmera); bom/lim: distância do ponto ideal para bater limpo / para alcançar (mouse e teclado); velEu/velIA em m/s; reacao: demora da IA para sair
-  {vooIA:2.0,espalha:1.3,velIA:3.3,erro:.13,alc:1.55,gatilho:1.7,bom:.5,lim:1.15,velEu:4.6,reacao:.34,pune:.5,peixe:.35,ataque:0},
-  {vooIA:2.0,espalha:2.1,velIA:4.1,erro:.06,alc:1.25,gatilho:2.0,bom:.42,lim:1.0,velEu:4.3,reacao:.24,pune:.75,peixe:.6,ataque:.2},
-  {vooIA:1.9,espalha:2.7,velIA:5.5,erro:.02,alc:1.05,gatilho:2.3,bom:.35,lim:.88,velEu:4.2,reacao:.15,pune:.95,peixe:.8,ataque:.6}];
+  {vooIA:2.0,espalha:1.3,velIA:3.3,erro:.13,alc:1.55,gatilho:1.7,bom:.5,lim:1.15,velEu:4.6,facilP:.6,reacao:.34,ajuda:.25,alcP:1.2,pune:.5,peixe:.35,ataque:0},
+  {vooIA:2.0,espalha:2.1,velIA:4.1,erro:.06,alc:1.25,gatilho:2.0,bom:.42,lim:1.0,velEu:4.3,reacao:.24,ajuda:.18,alcP:1.15,pune:.75,peixe:.6,ataque:.2},
+  {vooIA:1.9,espalha:2.7,velIA:5.5,erro:.02,alc:1.05,gatilho:2.3,bom:.35,lim:.88,velEu:4.2,reacao:.15,ajuda:.12,alcP:1.1,pune:.95,peixe:.8,ataque:.6}];
 const FUNDO=L+.12, MX=.26, MZ=.36; // linha de saque; ponto ideal da batida: à direita e à frente do corpo
 let N=NIVEIS[0], ALVO=7;
 
@@ -495,8 +500,10 @@ async function ligaAO(){if(carregouAO)return;carregouAO=true;try{
   const c=new EffectComposer(rend,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:4}));c.addPass(new RenderPass(cena,olho));
   gtao=new GTAOPass(cena,olho,4,4);gtao.updateGtaoMaterial({radius:.55,distanceExponent:1.4,thickness:1,scale:1.15,samples:12});gtao.blendIntensity=.95;c.addPass(gtao);c.addPass(new OutputPass());composer=c;ajusta()}catch(e){console.warn('sem AO',e)}}
 function qualidade(n){if(COMPAT)n=-1;nivelQ=n;aplicaMat(n<0);const s=n>0?2048:1024;if(sol.shadow.mapSize.x!==s){sol.shadow.mapSize.set(s,s);sol.shadow.map?.dispose();sol.shadow.map=null}sol.castShadow=n>0;if(n===2)ligaAO();ajusta()}
-function mede(dt){ // no automático, baixa um degrau se ficar abaixo de ~38 quadros por segundo
-  if($('qual').value!=='auto'||document.hidden)return;soma+=dt;quadros++;if(soma>1.3){const m=soma/quadros;if(m>.024&&nivelQ>-1)qualidade(Math.max(-1,m>.045?nivelQ-2:nivelQ-1));soma=0;quadros=0}}
+let ruins=0;function mede(dt){ // baixa um degrau se ficar abaixo de ~40 quadros por segundo; no visual escolhido à mão, só se estiver travando de verdade
+  if(document.hidden)return;soma+=dt;quadros++;if(soma<=1.3)return;const m=soma/quadros,au=$('qual').value==='auto';soma=0;quadros=0;if(nivelQ<=-1)return;
+  if(au){if(m>.024)qualidade(Math.max(-1,m>.045?nivelQ-2:nivelQ-1))}
+  else{ruins=m>.036?ruins+1:0;if(ruins>=3){ruins=0;qualidade(nivelQ-1);if(!$('hud').hidden)aviso('Visual reduzido para o jogo não travar')}}}
 
 let desenha=true,fpsN=0;
 class Boneco{
@@ -690,7 +697,8 @@ const bola={p:new THREE.Vector3(0,1.4,5),v:new THREE.Vector3(0,-1,0),ativo:false
 const EXP=1.5; // peteca freia no ar: avanço 1-(1-u)^EXP
 function pos(b,t){const u=clamp(t/b.T,0,1),e=1-(1-u)**EXP;return[lerp(b.a[0],b.b[0],e),b.a[1]+b.vy*t-G*t*t/2,lerp(b.a[2],b.b[2],e)]}
 // velocidade de saída da mão, em km/h
-let RITMO=1.55; // velocidade da peteca no ar
+let RITMO=1.55,RITMO0=1.55;const acelera=()=>{RITMO=RITMO0*(AUTO&&jog.modo!=='mouse'?clamp(1+(partida.rally-7)*.03,1,1.6):1)}; // troca longa: a peteca vai acelerando
+//  // velocidade da peteca no ar
 const passada=v=>v*(1+(RITMO-1)*.75); // com a peteca mais rápida, todos correm um pouco mais
 const kmh=()=>Math.round(3.6*RITMO*Math.hypot(EXP*(bola.b[0]-bola.a[0])/bola.T,bola.vy,EXP*(bola.b[2]-bola.a[2])/bola.T));
 function lanca(a,b,T,por,falha=false,forte=false){
@@ -708,7 +716,7 @@ class Robo{
   espera(){ // onde a IA aguarda: nos níveis altos ela se adianta para onde você mais joga, então varie
     const h=partida.hab||[],k=[0,.3,.65][NIVEIS.indexOf(N)]*Math.min(1,h.length/4),mx=h.reduce((s,p)=>s+p[0],0)/(h.length||1),mz=h.reduce((s,p)=>s+p[1],0)/(h.length||1);this.bx=clamp(mx*k,-1.2,1.2);this.bz=lerp(4.4,clamp(mz,3,5.6),k)}
   prepara(){ // chamado quando a peteca vem para o lado dele: decide a altura da batida e aonde ir
-    this.salta=Math.abs(bola.b[2])<6&&Math.random()<N.ataque&&bola.a[1]+Math.max(0,bola.vy)**2/2/G>2.8;this.hc=this.salta?2.55:rnd(1.2,2);this.tc=quando(this.hc);const q=pos(bola,this.tc),e=rnd(-.12,.12);this.dx=q[0]-MX*this.lado+e;this.dz=q[2]+this.lado*MZ+e;this.erra=Math.random()<N.erro+(bola.forca||0)*.14;this.vai=true;this.t0=bola.t+N.reacao}
+    this.salta=Math.abs(bola.b[2])<6&&Math.random()<N.ataque&&bola.a[1]+Math.max(0,bola.vy)**2/2/G>2.8;this.hc=this.salta?2.55:rnd(1.2,2);this.tc=quando(this.hc);const q=pos(bola,this.tc),e=rnd(-.12,.12);this.dx=q[0]-MX*this.lado+e;this.dz=q[2]+this.lado*MZ+e;this.erra=Math.random()<N.erro+(AUTO&&!mouseOn()?Math.max(0,partida.rally-6)*.012:0)+(bola.forca||0)*.14;this.vai=true;this.t0=bola.t+N.reacao}
   passo(dt,vel,{sacar=false,humor=0}={}){
     const meu=bola.ativo&&this.vai&&bola.por!==this.lado&&bola.t>=this.t0,k=PISO[quadraAtual], ax=meu?this.dx:sacar?.4*this.lado:this.bx||0, az=meu?this.dz:sacar?FUNDO*this.lado:this.lado*(this.bz||4.4);
     if(this.merg){desliza(this,dt);if((this.merg.t+=dt)>1.15)this.merg=null}
@@ -733,16 +741,21 @@ function moveJuiz(dt){if(nivelQ<0&&fpsN%4)return;juizS=lerp(juizS,juizAponta,1-M
 const robo=new Robo(-1,ia), robo2=new Robo(1,eu);
 
 /* ================= JOGADORES ================= */
+/* AUTO: o boneco corre sozinho até a peteca e a pessoa só dá o tapa na hora certa.
+   Não depende de ver os pés nem de marcar o piso, então serve para sala pequena e celular simples. */
+let AUTO=true,PASSOS=true,GAN=2.7,lps=0; // PASSOS: a pessoa anda e o boneco vai junto; GAN: quantos metros de quadra vale 1 metro da sala
+const leMov=()=>{const v=$('mov').value;AUTO=v!=='corpo';PASSOS=v==='passos';GAN=+$('esp').value};
+const autoOn=()=>AUTO&&jog.modo!=='mouse', animado=()=>AUTO||jog.modo==='mouse';
 let modoJogo='solo'; // solo | dupla (dois contra a IA) | duelo (um contra o outro)
 class Jogador{constructor(bon,cor){Object.assign(this,{bon,cor,lado:1,fase:0,corre:0});this.zera()}
-  zera(){Object.assign(this,{x:0,z:4.5*this.lado,ax:0,az:4.5*this.lado,vx:0,vz:0,merg:null,agachado:false,noar:null,pv:null,alturaPulo:0,hist:[],an:new Anim(-this.lado),rel:null,suave:null,esc:null,visto:0,img:null,golpe:null,tapa:0,alto:false,bracos:false,maos:{E:[],D:[]},engat:{E:false,D:false}})}}
+  zera(){Object.assign(this,{x:0,z:4.5*this.lado,ax:0,az:4.5*this.lado,vx:0,vz:0,merg:null,agachado:false,pas:null,casa:null,mx1:0,mz1:0,noar:null,pv:null,alturaPulo:0,hist:[],an:new Anim(-this.lado),rel:null,suave:null,esc:null,visto:0,img:null,golpe:null,tapa:0,alto:false,bracos:false,maos:{E:[],D:[]},engat:{E:false,D:false}})}}
 const jog=new Jogador(eu,'#ffc629'), jog2=new Jogador(new Boneco('#1f8a5b','#fff8e6','#e5b48f',{longo:true,cabelo:'#4a2a16',punho:'#ffc629',num:'8',olhos:'#3f6b46'}),'#6fe08f');
 jog.modo='mouse';
 try{$('quadra').value=localStorage.petequinha_quadra||'clube'}catch{}
 trocaQuadra($('quadra').value);$('quadra').onchange=e=>trocaQuadra(e.target.value);
 const jogs=()=>modoJogo==='solo'?[jog]:[jog,jog2], doLado=s=>jogs().filter(j=>j.lado===s);
 const agora=()=>performance.now()/1000;
-function golpe(j,v,mao,atraso=0){j.golpe={t:agora()+atraso,v,f:Math.hypot(...v),mao};partida.tentou=true;if(!$('marcar').hidden&&!med){testou=agora();som('tapa',.5)}}
+function golpe(j,v,mao,atraso=0){j.golpe={t:agora()+atraso,v,f:Math.hypot(...v),mao,bt:bola.t};partida.tentou=true;if(autoOn()&&atraso===0){j.golpe.prof=clamp((j.golpe.f-N.gatilho)/2.2-.35,-1,1);if(!$('hud').hidden&&j.an.ts<0)j.an.golpeia(partida.est!=='saque'&&bola.p.y>1.3,.05)}if(!$('marcar').hidden&&!med){testou=agora();som('tapa',.5)}}
 let testou=0;
 
 /* ================= DESAFIOS E RECORDES (ficam só neste navegador) ================= */
@@ -764,14 +777,14 @@ function placar(){for(const[id,v]of[['pv',partida.v],['pi',partida.i]]){const e=
   $('nv').parentElement.classList.toggle('sq',partida.saque>0);$('ni').parentElement.classList.toggle('sq',partida.saque<0);$('nv').textContent=nome(1);$('ni').textContent=nome(-1)}
 const passoRobo=(dt,v,o)=>modoJogo!=='duelo'&&robo.passo(dt,v,o);
 function sacador(){const l=doLado(partida.saque);return l.length&&l[(partida.v+partida.i)%l.length]}
-function novoPonto(){partida.est='saque';partida.t=0;partida.apitou=false;juizAponta=0;$('golpe').textContent='';placar();if(Math.max(partida.v,partida.i)===ALVO-1)mostraGolpe('Ponto do jogo!');partida.rally=0;partida.tentou=false;partida.perto=9;bola.ativo=false;bola.forca=0;robo.vai=false;for(const j of jogs())j.golpe=null;
+function novoPonto(){partida.est='saque';RITMO=RITMO0;partida.t=0;partida.apitou=false;juizAponta=0;$('golpe').textContent='';placar();if(Math.max(partida.v,partida.i)===ALVO-1)mostraGolpe('Ponto do jogo!');partida.rally=0;partida.tentou=false;partida.perto=9;bola.ativo=false;bola.forca=0;robo.vai=false;for(const j of jogs())j.golpe=null;
   const s=sacador(),q=modoJogo==='solo'?'Seu saque':`Saque do jogador ${s===jog?1:2}`;msg('',!s?'Saque da IA, prepare-se!':jog.modo!=='mouse'?q+': vá para o fundo da quadra e dê um tapa na peteca!':s===jog?q+($('bTapa').hidden?': clique para bater. Mire empurrando o mouse: para cima fundo, para baixo curta':': toque em Tapa! Toque na quadra para correr'):q+': aperte espaço para bater. Segure uma seta no tapa para mirar')}
 function arruma(){jog.lado=1;jog2.lado=modoJogo==='duelo'?-1:1;for(const j of[jog,jog2])j.zera()}
-function comeca(){robo.bx=0;robo.bz=4.4;RITMO=+$('ritmo').value;N=NIVEIS[+$('nivel').value];ALVO=+$('pontos').value;Object.assign(partida,{v:0,i:0,saque:1,maior:0,braco:0,pausa:null,ini:agora(),res:{},hab:[]});for(const[r0]of[[robo]])r0.merg=null;placar();mostra('hud');
+function comeca(){leMov();robo.bx=0;robo.bz=4.4;RITMO=RITMO0=+$('ritmo').value;N=NIVEIS[+$('nivel').value];ALVO=+$('pontos').value;Object.assign(partida,{v:0,i:0,saque:1,maior:0,braco:0,pausa:null,ini:agora(),res:{},hab:[]});for(const[r0]of[[robo]])r0.merg=null;placar();mostra('hud');
   $('mini').hidden=$('bCampo').hidden=jog.modo==='mouse';
   $('bTapa').hidden=!(jog.modo==='mouse'&&matchMedia('(pointer:coarse)').matches);$('hud').classList.toggle('toque',!$('bTapa').hidden);trocaQuadra($('quadra').value);
   if(jog.modo==='mouse')novoPonto();
-  else{partida.est='espera';bola.ativo=false;msg(modoJogo==='solo'?'Levante os dois braços':'Levantem os dois braços',modoJogo==='solo'?'Vá para o seu campo. O jogo começa quando você levantar os braços.':modoJogo==='duelo'?'Cada um na sua metade do piso. O jogo começa quando os dois levantarem os braços.':'Fiquem lado a lado no piso. O jogo começa quando os dois levantarem os braços.')}}
+  else{partida.est='espera';bola.ativo=false;msg(modoJogo==='solo'?'Levante os dois braços':'Levantem os dois braços',modoJogo==='solo'?(AUTO?'':'Vá para o seu campo. ')+(PASSOS?'Fique no meio do seu espaço. ':'')+'O jogo começa quando você levantar os braços.':AUTO?'Fiquem lado a lado, a um passo de distância. O jogo começa quando os dois levantarem os braços.':modoJogo==='duelo'?'Cada um na sua metade do piso. O jogo começa quando os dois levantarem os braços.':'Fiquem lado a lado no piso. O jogo começa quando os dois levantarem os braços.')}}
 function fimPonto(quem,porque){
   solta(V(bola.p.x,.05,bola.p.z),quadraAtual==='praia'?18:5,quadraAtual==='praia'?'#ecd3a2':'#fff',quadraAtual==='praia'?1.9:1);bola.ativo=false;partida.est='ponto';partida.t=0;partida.saque=quem;partida.maior=Math.max(partida.maior,partida.rally);conta('maior',partida.rally,true);
   if(quem>0)partida.v++;else partida.i++;const bom=quem>0||modoJogo==='duelo';som('chao');som('apitoPonto');if(bom){som('ponto');festa=1.6}juizAponta=quem;placar();
@@ -782,14 +795,14 @@ function bateIA(como){
   const peixe=como==='peixinho',a=[bola.p.x,Math.max(peixe?.3:1.2,bola.p.y),bola.p.z], q=jogs()[Math.floor(Math.random()*jogs().length)], e=N.espalha;
   /* Cada nível pensa de um jeito, não só mais rápido:
      fácil devolve alto e perto de você; médio procura espaço, mas se engana; difícil compara as jogadas e escolhe a que mais te faz correr, inclusive no contrapé. */
-  const n=NIVEIS.indexOf(N),R=(x,z,t,nome)=>({x:clamp(x,-W+.3,W-.3),z:clamp(z,1.8,L-.4),t,nome}),facil=()=>R(q.x+rnd(-e,e),4.3+rnd(-1,1),1,'');
+  const n=NIVEIS.indexOf(N),R=(x,z,t,nome)=>({x:clamp(x,-W+.3,W-.3),z:clamp(z,1.8,L-.4),t,nome}),facil=()=>PASSOS&&!mouseOn()?R(-Math.sign(q.x||rnd(-1,1))*rnd(1,2.2),4.3+rnd(-1.4,1.4),1,''):R(q.x+rnd(-e,e),4.3+rnd(-1,1),1,'');
   let m;const ataca=como!=='saque'&&!peixe&&a[1]>2.3&&robo.dist<.6;
   if(peixe||robo.dist>.55||n===0||como==='saque'){m=facil();if(n&&como==='saque')m.x=clamp(-Math.sign(q.x||rnd(-1,1))*rnd(.4,2),-W+.3,W-.3)}
   else{const ops=[R(rnd(-2.3,-1.4),rnd(3.6,5.4),1,'cruzada'),R(rnd(1.4,2.3),rnd(3.6,5.4),1,'cruzada'),R(rnd(-1.8,1.8),rnd(1.9,2.4),.86,'curta'),R(rnd(-2,2),rnd(6.2,6.9),1.32,'balao'),R(rnd(-2.2,2.2),rnd(5.6,6.6),.92,'fundo')];
     let mv=-9;for(const o of ops){const d=Math.min(...jogs().map(j=>Math.hypot(o.x-j.x-j.vx*(n===2?.35:0),o.z-j.z-j.vz*(n===2?.35:0)))),v=d/(o.t*N.vooIA)*(o.nome===ultimaIA?.72:1)+rnd(0,n===2?.25:.95);if(v>mv){mv=v;m=o}}}
   ultimaIA=m.nome;
-  lanca(a,[m.x,0,m.z],N.vooIA*(ataca?.68:m.t*rnd(.96,1.05))*(peixe?1.3:robo.dist>.55?1.15:1),-1,false,ataca);robo.dist=0;bola.forca=0;partida.rally++;partida.tentou=false;partida.perto=9;estoura(bola.p);som(ataca?'cortada':'tapa',.4,a[0]/4);robo.espera();
-  if(peixe)mostraGolpe('Peixinho da IA!');else if(ataca)mostraGolpe('Ataque da IA!',kmh()+' km/h');msg(null,ataca||peixe?'':m.nome==='curta'?'Curta! Corra para a rede':m.nome==='balao'?'Balão! Volte para o fundo':'')}
+  lanca(a,[m.x,0,m.z],N.vooIA*(ataca?.68:m.t*rnd(.96,1.05))*(peixe?1.3:robo.dist>.55?1.15:1),-1,false,ataca);robo.dist=0;bola.forca=0;partida.rally++;acelera();partida.tentou=false;partida.perto=9;estoura(bola.p);som(ataca?'cortada':'tapa',.4,a[0]/4);robo.espera();
+  if(peixe)mostraGolpe('Peixinho da IA!');else if(ataca)mostraGolpe('Ataque da IA!',kmh()+' km/h');msg(null,ataca||peixe?'':AUTO&&!PASSOS&&!mouseOn()?'':m.nome==='curta'?'Curta! Venha para a frente':m.nome==='balao'?'Balão! Vá para trás':'')}
 /* Peixinho: mergulha na direção de onde a peteca vai cair. Alcança mais longe, mas demora para levantar. */
 function podeMergulhar(j){if(partida.est!=='rally'||bola.por===j.lado||bola.v.y>=0||j.merg)return false;const c=pos(bola,Math.max(bola.t,quando(.4)));return Math.hypot(c[0]-j.x,c[2]-j.z)<2.7}
 function mergulha(j){
@@ -801,12 +814,15 @@ function defende(j){
 /* Distância até o ponto ideal da batida. Na câmera a profundidade é menos precisa, então conta só a distância do corpo. */
 const mouseOn=()=>jog.modo==='mouse';
 const distIdeal=j=>mouseOn()?Math.hypot(bola.p.x-(j.x+MX*j.lado),bola.p.z-(j.z-MZ*j.lado)):Math.hypot(bola.p.x-j.x,(bola.p.z-j.z)*.75);
-const limite=()=>mouseOn()?N.lim:N.alc;
+const limite=()=>mouseOn()?N.lim:autoOn()?(PASSOS?N.alcP:1.9):N.alc;
+// atraso entre o seu movimento e o jogo ficar sabendo dele: leitura do corpo + vídeo; o jogo desconta isso
+const atrasoCam=()=>clamp(leMs/1000+(detector===detRemoto?.04:.1),.06,.35), folga=()=>clamp(1.3/Math.max(3,lps||15),.32,.5);
+const naHora=g=>clamp(1-(Math.abs((g.bt-quando(1.45))/RITMO-atrasoCam())-.13)/(.32*clamp(1-(partida.rally-8)*.015,.45,1)),0,1);
 function bate(j,g){
   const s=j.lado,f=clamp((g.f-N.gatilho)/6,0,1), a=[bola.p.x,Math.max(.5,bola.p.y),s*Math.max(.4,s*bola.p.z)], duelo=modoJogo==='duelo', sacando=partida.est==='saque';
   // qualidade: 1 = bem posicionado, 0 = no limite do alcance ou batendo em plena corrida
-  const bom=mouseOn()?N.bom:N.alc*.62, q=sacando?1:clamp(1-(distIdeal(j)-bom)/(limite()-bom),0,1)*(mouseOn()?clamp(1.25-Math.hypot(j.vx,j.vz)/(N.velEu*1.6),.45,1):1);
-  const erra=Math.random()<(1-q)**1.3*N.pune*(mouseOn()?1:.45), naRede=erra&&Math.random()<.6, fora=erra&&!naRede;
+  const bom=mouseOn()?N.bom:N.alc*.62, q=sacando?1:autoOn()?Math.min(naHora(g),PASSOS?clamp(1-(distIdeal(j)-.6)/(limite()-.6),0,1):1):clamp(1-(distIdeal(j)-bom)/(limite()-bom),0,1)*(mouseOn()?clamp(1.25-Math.hypot(j.vx,j.vz)/(N.velEu*1.6),.45,1):1);
+  const erra=Math.random()<(1-q)**1.3*N.pune*(mouseOn()?1:autoOn()?.6*(N.facilP||1):.45), naRede=erra&&Math.random()<.6, fora=erra&&!naRede;
   const prof=clamp(g.prof??f*2-1,-1,1); // -1 largadinha, +1 fundo; na câmera quem manda é a força do tapa
   const pulou=(j.an.tj>=0||j.noar)&&a[1]>2.05; // bateu no alto do salto
   const balao=!erra&&!sacando&&!pulou&&(mouseOn()?prof>.45&&a[1]<=1.65:g.v[1]>.6*g.f&&f>.3&&a[1]<1.9); // de baixo para cima com vontade: alto e fundo
@@ -816,17 +832,17 @@ function bate(j,g){
   const dir=clamp(g.v[0]/(g.f||1),-1,1), sobra=N===NIVEIS[2]?.2:-.25, solto=(1-q)*1.1;
   let x=clamp(a[0]*.45+dir*2.6+rnd(-.3-solto,.3+solto),-W-sobra,W+sobra), z=-s*clamp(sacando?rnd(3.4,5.4)+f:lerp(3.4,balao?6.6:corta?rnd(3.6,6.2):lerp(1.7,6.9,(prof+1)/2),.35+.65*q)+rnd(-.35,.35)*(1.6-q),2,L+sobra*.8);
   if(fora){if(Math.random()<.6)x=(x<0?-1:1)*(W+rnd(.4,1.1));else z=-s*(L+rnd(.5,1.3))}
-  const fraco=naRede||(!mouseOn()&&N===NIVEIS[2]&&f<.04&&Math.abs(a[2])>4&&!sacando);
+  const fraco=naRede||(!animado()&&N===NIVEIS[2]&&f<.04&&Math.abs(a[2])>4&&!sacando);
   // bem batida sai rápida; esticada sai alta e lenta, fácil para o outro lado
   lanca(a,fraco?[a[0]*.8,0,s*.3]:[x,0,z],fraco?1.15:(corta?lerp(1.2,.68,pot):balao?2.95:sacando?lerp(2.35,1.8,pot):lerp(2.5,prof<-.4?1.45:lerp(2.1,1.25,pot),q))*(duelo?(corta?1.4:1.35):1),s,fraco,corta||pot>.7);bola.rapida=corta||pot>.6;
-  bola.forca=erra?0:pot*.7+(corta?.6:0);partida.est='rally';partida.rally++;partida.tentou=false;partida.perto=9;j.golpe=null;j.an.toca();if(!duelo){robo.prepara();if(fraco||fora)robo.vai=false}
+  bola.forca=erra?0:pot*.7+(corta?.6:0);partida.est='rally';partida.rally++;acelera();partida.tentou=false;partida.perto=9;j.golpe=null;j.an.toca();if(!duelo){robo.prepara();if(fraco||fora)robo.vai=false}
   estoura(bola.p);som(corta?'cortada':'tapa',pot,a[0]/4);
-  const largada=!erra&&!sacando&&!corta&&!balao&&prof<-.4,perfeito=mouseOn()&&q>.95&&!sacando,vel=kmh(),R=partida.res??={};
-  const nome=erra?'Mal posicionado!':corta?(pulou?'Cortada no alto!':'Cortada!'):balao?'Balão!':largada?'Largadinha!':sacando?'Saque!':q<.5?'Esticada!':perfeito?'Golpe perfeito!':prof>.45?'No fundo!':'';
+  const largada=!erra&&!sacando&&!corta&&!balao&&prof<-.4,perfeito=animado()&&q>.95&&!sacando,vel=kmh(),R=partida.res??={};
+  const nome=erra?(autoOn()&&!(PASSOS&&distIdeal(j)>limite()*.75)?'Fora de hora!':'Mal posicionado!'):corta?(pulou?'Cortada no alto!':'Cortada!'):balao?'Balão!':largada?'Largadinha!':sacando?'Saque!':q<.5?'Esticada!':perfeito?'Golpe perfeito!':prof>.45?'No fundo!':'';
   mostraGolpe(nome,[erra?'a peteca saiu torta':q<.5&&!sacando?'devolução fraca':vel+' km/h',perfeito&&nome!=='Golpe perfeito!'?'perfeito':'',partida.rally>3?'sequência de '+partida.rally:''].filter(Boolean).join(' · '));msg('','');
   if(!erra){conta(sacando?'saques':'golpes');conta('kmh',vel,true);R.kmh=Math.max(R.kmh||0,vel);const k=corta?'cortadas':balao?'baloes':largada?'largadas':'';if(k){conta(k);R[k]=(R[k]||0)+1}}
   (partida.hab??=[]).push([bola.b[0],Math.abs(bola.b[2])]);if(partida.hab.length>6)partida.hab.shift()}
-const sumiu=()=>jog.modo!=='mouse'&&jogs().some(j=>agora()-j.visto>1.5);
+const sumiu=()=>jog.modo!=='mouse'&&(AUTO?jogs().every(j=>agora()-j.visto>3):jogs().some(j=>agora()-j.visto>1.5));
 
 function passoJogador(j,dt){
   const saca=partida.est==='saque'&&sacador()===j,fimP=['ponto','fim0','fim'].includes(partida.est),humor=fimP&&partida.t>.25?(partida.saque===j.lado?1:-1):0;
@@ -837,30 +853,45 @@ function passoJogador(j,dt){
     const k=PISO[quadraAtual],bat=j.an.ts>=0&&j.an.ts<.3;
     corre(j,saca?clamp(j.ax,-W,W):j.ax,saca?FUNDO*j.lado:j.az,passada(N.velEu)*k.v*(bat?.4:1),15*k.a,dt);
     j.bon.pose(j.an.passo(dt,j.x,j.z,j.vx,j.vz,{olha:bola.p,segura:saca,humor}),-j.lado)
+  }else if(AUTO){
+    const P=partida,s=j.lado,vem=P.est==='rally'&&bola.ativo&&bola.por===-s,casa=modoJogo==='dupla'?(j===jog?-1.35:1.35):0;
+    if(vem&&bola.quem?.b!==bola.b){const c=pos(bola,quando(1.5));bola.quem={b:bola.b,c,j:doLado(s).sort((a,b)=>Math.hypot(a.x-c[0],(a.z-c[2])*.5)-Math.hypot(b.x-c[0],(b.z-c[2])*.5))[0]}} // na dupla, vai quem está mais perto
+    let meu=vem&&bola.quem?.j===j&&bola.t>.12*RITMO;let tx=saca?(modoJogo==='dupla'?casa*.7:0):meu?bola.quem.c[0]-MX*s:clamp(casa+(j.lat||0)*1.1,-W+.4,W-.4),tz=saca?FUNDO*s:meu?bola.quem.c[2]+MZ*s:4.4*s;const k=PISO[quadraAtual];
+    if(PASSOS){ // sua posição manda; o jogo só completa o finalzinho quando você já foi para o lado certo
+      const larg=modoJogo==='solo'?1:modoJogo==='dupla'?1.1:1.7, // com duas pessoas, cada passo vale mais, para ninguém precisar cruzar com o outro
+        px=clamp(casa+j.mx1*GAN*larg,-W-.3,W+.3),pz=clamp(4.4+j.mz1*GAN,1,L);
+      if(saca)tx=clamp(px,-W+.3,W-.3);else if(meu){const a=N.ajuda,ex=tx-px,ez=tz*s-pz;tx=px+(Math.abs(ex)<.55?ex:ex*a);tz=s*(pz+(Math.abs(ez)<1.1?ez:ez*Math.min(.9,a+.35)))}else{tx=px;tz=pz*s}}
+    corre(j,tx,tz,PASSOS?8.2*k.v:passada(N.velEu)*1.12*k.v*(meu||saca?1:.6),(PASSOS?30:16)*k.a,dt);j.ax=j.x;j.az=j.z;
+    const J=j.an.passo(dt,j.x,j.z,j.vx,j.vz,{olha:bola.p,segura:saca,humor});
+    // com leitura boa, os braços do boneco copiam os seus enquanto ele espera
+    const quer=j.rel&&lps>=10&&j.an.ts<0&&!saca&&!humor&&agora()-j.visto<.4?clamp(1.3-Math.hypot(j.vx,j.vz)*.6,0,1):0;j.mix=lerp(j.mix||0,quer,1-Math.exp(-dt*8));
+    if(j.rel&&j.mix>.02){j.suave??=structuredClone(j.rel);const kk=1-Math.exp(-dt*18);for(const n in j.rel)for(let i=0;i<3;i++)j.suave[n][i]+=(j.rel[n][i]-j.suave[n][i])*kk;
+      for(const l of'ED')for(const n of'cp'){const a=J['o'+l],b=j.suave[n+l],o=j.suave['o'+l],e=.95;J[n+l]=J[n+l].map((v,i)=>lerp(v,a[i]+(b[i]-o[i])*e*(i===2?s:1),j.mix))}}
+    j.bon.pose(J,-s)
   }else{const k=1-Math.exp(-dt*20);j.x+=(j.ax-j.x)*k;j.z+=(j.az-j.z)*k;
    if(j.rel){ // esqueleto da câmera, suavizado entre quadros
     const kk=1-Math.exp(-dt*42);j.suave??=structuredClone(j.rel);const J={olha:bola.p};j.salt=lerp(j.salt||0,j.alturaPulo||0,kk);
     for(const n in j.rel){const s=j.suave[n],r=j.rel[n];for(let i=0;i<3;i++)s[i]+=(r[i]-s[i])*kk;J[n]=[s[0]+j.x,s[1]+j.salt,s[2]*j.lado+j.z]} // no duelo o jogador 2 aparece de frente, como num espelho
     j.bon.pose(J,-j.lado)}}
 }
-function motivo(){return partida.perto>limite()?'Não chegou na peteca. Saia cedo e corra até o círculo no chão.':partida.tentou?'Bateu fora de hora. Espere o anel branco fechar.':mouseOn()?'Faltou bater na peteca.':'Faltou o tapa: mexa a mão mais rápido.'}
+function motivo(){if(autoOn())return PASSOS&&partida.perto>limite()?'Não chegou! Dê um passo para o lado do círculo.':partida.tentou?'Fora de hora! Bata quando o anel branco fechar.':'Faltou o tapa: mexa a mão com vontade.';return partida.perto>limite()?'Não chegou na peteca. Saia cedo e corra até o círculo no chão.':partida.tentou?'Bateu fora de hora. Espere o anel branco fechar.':mouseOn()?'Faltou bater na peteca.':'Faltou o tapa: mexa a mão mais rápido.'}
 function passo(dt){
   const P=partida,ab=P.est==='abertura';P.t+=dt;
   ia.g.visible=ab||modoJogo!=='duelo';jog2.bon.g.visible=!ab&&modoJogo!=='solo';
   if(ab){passoAbertura(dt);return}luzCapa.intensity=0;
   const anda=()=>{for(const j of jogs())passoJogador(j,dt)};
-  if(sumiu()&&!['espera','fim'].includes(P.est)){anda();if(!P.pausa){P.pausa={m:$('msg').textContent,d:$('dica').textContent};msg(modoJogo==='solo'?'Cadê você?':'Cadê vocês?','Jogo pausado. Volte para o campo, de corpo inteiro na câmera.')}return}
+  if(sumiu()&&!['espera','fim'].includes(P.est)){anda();if(!P.pausa){P.pausa={m:$('msg').textContent,d:$('dica').textContent};msg(modoJogo==='solo'?'Cadê você?':'Cadê vocês?','Jogo pausado. '+(AUTO?'Volte para a frente do celular.':'Volte para o campo, de corpo inteiro na câmera.'))}return}
   if(P.pausa){msg(P.pausa.m,P.pausa.d);P.pausa=null}
   anda();
-  const tapa=j=>j.golpe&&agora()>=j.golpe.t&&agora()-j.golpe.t<(j.golpe.salto?.4:mouseOn()?.26:.32)?j.golpe:null;
+  const tapa=j=>j.golpe&&agora()>=j.golpe.t&&agora()-j.golpe.t<(j.golpe.salto?.4:mouseOn()?.26:folga())?j.golpe:null;
   if(P.est==='espera'||P.est==='fim'){bola.p.set(0,.12,-3.2);bola.v.set(0,-1,0);passoRobo(dt,2,{humor:P.est==='fim'?(P.i>P.v?1:-1):0});
     if(!mouseOn()&&jogs().every(j=>j.bracos&&agora()-j.visto<1)){P.braco+=dt;if(P.braco>.9){P.braco=0;if(P.est==='fim'){P.v=P.i=0;P.maior=0;placar()}P.saque=1;novoPonto()}}else P.braco=0;return}
   if(P.est==='saque'){
     const s=sacador(),mao=(x,z,l)=>bola.p.set(x-.42*l,1.3,z-.3*l); // peteca apoiada na mão esquerda
     passoRobo(dt,3.4,{sacar:!s});bola.v.set(0,-1,0);
-    if(s){const g=tapa(s),pronto=Math.abs(s.z)>(mouseOn()?L-.25:L*.68);
-      if(mouseOn())mao(s.x,s.z,s.lado);else bola.p.set(clamp(s.x+.34,-W,W),1.32+Math.sin(P.t*4)*.04,s.lado*Math.max(.8,Math.abs(s.z)-.5));
-      if(!mouseOn())$('dica').textContent=pronto?'Agora dê um tapa na peteca!':(modoJogo==='solo'?'Seu saque':`Saque do jogador ${s===jog?1:2}`)+': vá para o fundo da quadra';
+    if(s){const g=tapa(s),pronto=Math.abs(s.z)>(animado()?L-.25:L*.68);
+      if(animado())mao(s.x,s.z,s.lado);else bola.p.set(clamp(s.x+.34,-W,W),1.32+Math.sin(P.t*4)*.04,s.lado*Math.max(.8,Math.abs(s.z)-.5));
+      if(!mouseOn())$('dica').textContent=AUTO?(modoJogo==='solo'?'Seu saque':`Saque do jogador ${s===jog?1:2}`)+': dê um tapa!':pronto?'Agora dê um tapa na peteca!':(modoJogo==='solo'?'Seu saque':`Saque do jogador ${s===jog?1:2}`)+': vá para o fundo da quadra';
       if(!P.apitou&&P.t>.5&&pronto){P.apitou=true;P.ta=P.t;som('apito')}
       if(P.apitou&&P.t>P.ta+.25&&g&&pronto)bate(s,g)}
     else{mao(robo.x,robo.z,-1);const ok=Math.abs(robo.z)>L-.2;if(!ok)P.t=Math.min(P.t,.85);else if(!P.apitou&&P.t>.85){P.apitou=true;som('apito')}if(P.t>1.35&&robo.an.ts<0)robo.an.golpeia(false,.2);if(P.t>1.55){msg('','');P.est='rally';robo.an.toca();robo.dist=0;bateIA('saque')}}
@@ -868,12 +899,12 @@ function passo(dt){
     bola.t+=dt*RITMO;const q=pos(bola,bola.t);bola.v.set(q[0]-bola.p.x,q[1]-bola.p.y,q[2]-bola.p.z);bola.p.set(...q);
     {const b=passoRobo(dt,passada(N.velIA));if(b){bateIA(b);return}}
     const s=-bola.por;
-    if(bola.p.z*s>.2&&bola.p.y<3&&bola.v.y<0)for(const j of doLado(s)){if(bola.p.y>(mouseOn()?2.12+j.an.noAr()*1.1:2.5+(j.alturaPulo||0)))continue;
+    if(bola.p.z*s>.2&&bola.p.y<3&&bola.v.y<0)for(const j of doLado(s)){if(autoOn()&&bola.t<quando(1.75)&&!(tapa(j)&&agora()-tapa(j).t>folga()-.06))continue;if(bola.p.y>(animado()?2.12+j.an.noAr()*1.1:2.5+(j.alturaPulo||0)))continue;
       const d=distIdeal(j),g=tapa(j);P.perto=Math.min(P.perto,d);if(j.merg){const M=j.merg;if(!M.feito&&M.t>.05&&M.t<.6&&bola.p.y<1&&Math.hypot(bola.p.x-j.x-M.d[0]*.85,bola.p.z-j.z-M.d[1]*.85)<.62){defende(j);return}continue}
-      if(g?.baixo&&d>=limite()&&bola.p.y<1.6&&podeMergulhar(j)){mergulha(j);continue} // na câmera: agachou e deu o tapa baixo
+      if((g?.baixo||autoOn()&&!PASSOS&&g)&&d>=(PASSOS&&autoOn()?limite()*.85:autoOn()?1.15:limite())&&bola.p.y<1.6&&podeMergulhar(j)){mergulha(j);continue} // na câmera: agachou e deu o tapa baixo
       if(g&&d<limite()){bate(j,g);return}}
     // na câmera, o vídeo chega um instante depois do seu movimento: dá 0,18 s de tolerância antes de contar o ponto
-    if(bola.t>=bola.T&&!mouseOn()&&doLado(s).length&&(bola.gr+=dt)<.18){bola.v.y=-.01;for(const j of doLado(s)){const g=tapa(j);if(g&&!j.merg&&distIdeal(j)<limite()){bate(j,g);return}}return}
+    if(bola.t>=bola.T&&!mouseOn()&&doLado(s).length&&(bola.gr+=dt)<(autoOn()?.1+atrasoCam():.18)){bola.v.y=-.01;for(const j of doLado(s)){const g=tapa(j);if(g&&!j.merg&&distIdeal(j)<limite()){bate(j,g);return}}return}
     if(bola.t>=bola.T){const[x,,z]=bola.b,fora=Math.abs(x)>W+.05||Math.abs(z)>L+.05;
       if(bola.falha)fimPonto(s,'Faltou força, a peteca ficou na rede.');else if(fora)fimPonto(s,'Foi para fora.');
       else fimPonto(bola.por,doLado(s).length?motivo():'A IA não alcançou!')}
@@ -915,7 +946,7 @@ function quadro(t){
   moveRastro(dt);{const v=pvT.copy(bola.p).project(olho);$('placar').style.opacity=partida.est==='rally'&&(1-v.y)*innerHeight/2<100&&Math.abs(v.x)*innerWidth/2<230?.3:1}
   somb.position.x=bola.p.x;somb.position.z=bola.p.z;somb.scale.setScalar(clamp(1-bola.p.y*.1,.4,1)*(naCapa()?.6:1));
   const vem=partida.est==='rally'&&bola.ativo&&doLado(-bola.por).length>0;alvo.visible=tempo.visible=vem;
-  if(vem){const tc=quando(1.45),c=pos(bola,tc);const lb=-bola.por,m=mouseOn()?1:0;alvo.position.x=tempo.position.x=c[0]-MX*lb*m;alvo.position.z=tempo.position.z=c[2]+MZ*lb*m;const js=doLado(-bola.por).sort((a,b)=>Math.abs(a.x-c[0])-Math.abs(b.x-c[0]));alvo.material.color.set(js[0].cor);tempo.scale.setScalar(clamp(.5+(tc-bola.t)/RITMO*1.9,.5,2.7)) /* fecha exatamente na hora do tapa */}
+  if(vem){const tc=quando(1.45),c=pos(bola,tc);const lb=-bola.por,m=animado()?1:0;alvo.position.x=tempo.position.x=c[0]-MX*lb*m;alvo.position.z=tempo.position.z=c[2]+MZ*lb*m;const js=doLado(-bola.por).sort((a,b)=>Math.abs(a.x-c[0])-Math.abs(b.x-c[0]));alvo.material.color.set((autoOn()&&bola.quem?.j||js[0]).cor);tempo.scale.setScalar(clamp(.5+(tc-bola.t)/RITMO*1.9,.5,2.7)) /* fecha exatamente na hora do tapa */}
   if(partida.est==='rally'&&bola.rapida&&bola.t<.6)solta(bola.p,1,'#fff',.25);
   for(const f of faisca)if(f.t>0){f.t-=dt;f.v.y-=9*dt;f.m.position.addScaledVector(f.v,dt);f.m.visible=f.t>0}
   festa=Math.max(0,festa-dt);if(nivelQ>0||fpsN%(nivelQ<0?6:3)===0)moveTorcida(t);movePraia(t);ondasDoMar();moveJuiz(dt);
@@ -984,10 +1015,10 @@ function visaoWorker(){return new Promise((ok,ruim)=>{
       detecta:async ms=>{const img=await createImageBitmap(vid,vid.videoWidth>520?{resizeWidth:480,resizeHeight:Math.round(480*vid.videoHeight/vid.videoWidth),resizeQuality:'low'}:{});return new Promise((a,b)=>{espera[ms]=[a,b];w.postMessage({img,ms},[img])})}})}
     else if(m.erro&&!vivo){clearTimeout(lim);w.terminate();ruim(new Error(m.erro))}
     else if(espera[m.ms]){const[a,b]=espera[m.ms];delete espera[m.ms];m.erro?b(new Error(m.erro)):a(m.r)}};
-  w.postMessage({ini:1,mp:MP,modelo:MODELO,n:modoJogo==='solo'?2:3})})}
+  w.postMessage({ini:1,mp:MP,modelo:MODELO,n:modoJogo==='solo'?1:2})})}
 async function visaoPagina(){
   const{FilesetResolver,PoseLandmarker}=await import(MP+'/vision_bundle.mjs'),fs=await FilesetResolver.forVisionTasks(MP+'/wasm');
-  const op=d=>({baseOptions:{modelAssetPath:MODELO,delegate:d},runningMode:'VIDEO',numPoses:modoJogo==='solo'?2:3,minPoseDetectionConfidence:.5,minTrackingConfidence:.5});let d;
+  const op=d=>({baseOptions:{modelAssetPath:MODELO,delegate:d},runningMode:'VIDEO',numPoses:modoJogo==='solo'?1:2,minPoseDetectionConfidence:.5,minTrackingConfidence:.5});let d;
   try{d=await PoseLandmarker.createFromOptions(fs,op('GPU'))}catch{d=await PoseLandmarker.createFromOptions(fs,op('CPU'))}
   return{onde:'pagina',setOptions:o=>d.setOptions(o),detecta:async ms=>d.detectForVideo(vid,ms)}}
 let detLocal=null;
@@ -1019,20 +1050,41 @@ function analisa(r,t){
   // com mais gente na imagem, fica com quem está dentro da caixa marcada (piso + altura)
   const cx=campo.reduce((s,p)=>s+p[0]/4,0),cy=campo.reduce((s,p)=>s+p[1]/4,0);
   const c=r.landmarks.map((l,i)=>{const f=pesDe(l),[x,z]=noChao(...f.p);return{l,w:r.worldLandmarks[i],f,x,z,d:Math.hypot(f.p[0]-cx,f.p[1]-cy)+(dentro(f.p)?0:1)+(f.p[1]-l[0].y>alturaEm(f.p[1])*1.05?.5:0)}}).sort((a,b)=>a.d-b.d);
+  if(AUTO){for(const m of c){const l=m.l,q=(l[11].x+l[12].x)/2;m.lat=clamp(-frente*(q-.5)*2.4,-1,1);m.x=-frente*(q-.5)*W*2;m.z=4;m.d=-Math.hypot(l[11].x-l[12].x,(l[11].y+l[12].y-l[23].y-l[24].y)/2)}c.sort((a,b)=>a.d-b.d)}
   gente=c.slice(0,modoJogo==='solo'?1:2);
   if(gente.length)vistoG=agora();
   if(modoJogo==='solo'){if(gente[0])aplica(jog,gente[0],t)}
-  else if(modoJogo==='duelo'){ // metade esquerda do piso (na visão do jogo) é do jogador 1
+  else if(modoJogo==='duelo'&&!AUTO){ // metade esquerda do piso (na visão do jogo) é do jogador 1
     if(gente.length===2){gente.sort((a,b)=>a.x-b.x);aplica(jog,gente[0],t);aplica(jog2,gente[1],t)}
     else if(gente[0])aplica(gente[0].x<0?jog:jog2,gente[0],t)}
   else{ // dupla: segue cada pessoa pela posição anterior, mesmo se trocarem de lado
-    const dist=(j,m)=>j.img&&agora()-j.visto<2?Math.hypot(j.img[0]-m.x,j.img[1]-m.z):(j===jog)===(m.x<0)?1:2;
+    const dist=(j,m)=>AUTO&&partida.est!=='rally'?((j===jog)===(gente.length>1?m===gente.reduce((a,b)=>a.x<b.x?a:b):m.x<0)?0:9):j.img&&agora()-j.visto<2?Math.hypot(j.img[0]-m.x,j.img[1]-m.z):(j===jog)===(m.x<0)?1:2;
     if(gente.length===2){const[a,b]=gente,ok=dist(jog,a)+dist(jog2,b)<=dist(jog,b)+dist(jog2,a);aplica(jog,ok?a:b,t);aplica(jog2,ok?b:a,t)}
     else if(gente[0])aplica(dist(jog,gente[0])<=dist(jog2,gente[0])?jog:jog2,gente[0],t)}
   mede1(t);
 }
+/* Filtro para o modo que segue os passos: firme quando a pessoa está parada, solto quando ela corre.
+   Se o piso marcado é uma faixa fina na imagem, a profundidade treme muito, então ela pesa menos. */
+function firme(j,x,z,t){const y=campo.map(p=>p[1]),faixa=(y[2]+y[3]-y[0]-y[1])/2;z=lerp(4.6,z,clamp(faixa/.24,.3,1));
+  const o=j.fir;if(!o||t<=o.t||t-o.t>1){j.fir={t,x,z,vx:0,vz:0};return[x,z]}
+  const d=t-o.t,f=(k,v)=>{const vk='v'+k;o[vk]=lerp(o[vk],(v-o[k])/d,Math.min(1,d*6));const c=1.1+.9*Math.abs(o[vk]),a=1/(1+1/(6.283*c*d));o[k]+=(v-o[k])*a};f('x',x);f('z',z);o.t=t;return[o.x,o.z]}
+/* Passos: mede quanto a pessoa saiu do lugar em que começou.
+   Para os lados, pela posição do tronco na imagem; para a frente e para trás, pelo tamanho do tronco. Não usa os pés. */
+function medePassos(j,l,t){
+  const ok=(l[23].visibility??1)>.4&&l[23].y<1.08,ox=(l[11].x+l[12].x)/2,oy=(l[11].y+l[12].y)/2,qx=(l[23].x+l[24].x)/2,qy=(l[23].y+l[24].y)/2,raz=RAZ();
+  const larg=Math.abs(l[11].x-l[12].x)/raz,T0=ok?Math.hypot((ox-qx)/raz,oy-qy):larg*1.35;if(!(T0>.03))return;const cx=ok?(ox+qx)/2:ox;
+  const p=j.pas,d=p?t-p.t:0;if(!p||d<=0||d>1.2){j.pas={t,cx,T:T0,y:oy,vx:0};j.casa??={cx,T:T0,y:oy};return}
+  const mudou=Math.abs(T0/p.T-1);p.T+=(T0-p.T)*(1-Math.exp(-d*(mudou>.12?5:3)));const vx=(cx-p.cx)/d;p.vx+=(vx-p.vx)*Math.min(1,d*8);p.cx+=(cx-p.cx)*(1-Math.exp(-d*(9+40*Math.abs(p.vx))));
+  const m=.5/p.T; // metros por altura de imagem
+  // salto e agachamento pelo ombro
+  const vy=(p.y-oy)*m/d;p.y=oy;const alt=(j.casa.y-oy)*m;j.agachado=alt<-.24;if(!j.noar&&vy>1&&alt>.07)j.noar={t};if(j.noar){j.alturaPulo=clamp(alt,0,.6);if(t-j.noar.t>.75||(t-j.noar.t>.15&&alt<.04))j.noar=null}if(!j.noar)j.alturaPulo=0;
+  p.t=t;const est=partida.est,jogo=!$('hud').hidden,c=j.casa;
+  // o "meio" se acerta enquanto espera e, bem devagar, entre os pontos
+  const k=!jogo||est==='espera'||est==='fim'?1-Math.exp(-d*2.5):est==='saque'||est==='ponto'?1-Math.exp(-d*.12):0;c.cx+=(p.cx-c.cx)*k;c.T+=(p.T-c.T)*k;if(!j.noar)c.y+=(oy-c.y)*Math.max(k,d*.05);
+  const ad=clamp(p.vx*.09,-.06,.06);j.mx1=-frente*(p.cx+ad-c.cx)/raz*m;const d0=clamp(.55/c.T,1.2,3.6);let mz=d0*(c.T/p.T-1);mz=Math.sign(mz)*Math.max(0,Math.abs(mz)-.07);j.mz1=clamp(mz,-1.6,1.6)}
 const bracosAltos=l=>l[15].y<l[0].y-.01&&l[16].y<l[0].y-.01;
-function aplica(j,{l,w,f,x,z},t){
+function aplica(j,{l,w,f,x,z,lat},t){
+  j.lat=lerp(j.lat||0,lat||0,.25);if(AUTO)medePassos(j,l,t);
   j.visto=agora();j.img=[x,z];
   const s=frente,J={},c=i=>[-s*w[i].x,-w[i].y,s*w[i].z*.7];
   for(const n in IDX)J[n]=c(IDX[n]);
@@ -1040,23 +1092,23 @@ function aplica(j,{l,w,f,x,z},t){
   if(!f.ok)for(const k of'ED'){J['j'+k]=[J['q'+k][0],J['q'+k][1]-.42,J['q'+k][2]-.05];J['t'+k]=[J['q'+k][0],J['q'+k][1]-.83,J['q'+k][2]]}
   const base=Math.min(J.tE[1],J.tD[1])-.09;for(const n in J)J[n][1]-=base;
   // a altura medida define o tamanho do boneco: o topo da caixa vale ALCANCE metros
-  if(f.ok&&f.p[1]-l[0].y>.05){const e=clamp((f.p[1]-l[0].y)/alturaEm(f.p[1])*ALCANCE/Math.max(.9,J.cab[1]),.7,1.3);j.esc=lerp(j.esc??e,e,.05)}
-  if(j.esc)for(const n in J)J[n]=J[n].map(v=>v*j.esc);
+  if(!AUTO&&f.ok&&f.p[1]-l[0].y>.05){const e=clamp((f.p[1]-l[0].y)/alturaEm(f.p[1])*ALCANCE/Math.max(.9,J.cab[1]),.7,1.3);j.esc=lerp(j.esc??e,e,.05)}
+  if(j.esc&&!AUTO)for(const n in J)J[n]=J[n].map(v=>v*j.esc);
   j.rel=J;
   // pulo de verdade: quadril e pés sobem juntos e rápido; enquanto está no ar, a posição no chão não muda
-  {const m=ALCANCE/alturaEm(f.p[1]),h=(l[23].y+l[24].y)/2,p=f.p[1],H=j.hist??=[];H.push({t,h,p,ax:j.ax,az:j.az});while(H.length&&t-H[0].t>.3)H.shift();const o=H.findLast?.(e=>t-e.t>=.09);
-   if(!j.noar&&o&&f.ok&&(o.h-h)*m/(t-o.t)>.9&&(o.p-p)*m/(t-o.t)>.7){j.noar={t,base:o.p};j.ax=o.ax;j.az=o.az}
+  if(!AUTO){const m=ALCANCE/alturaEm(f.p[1]),h=(l[23].y+l[24].y)/2,p=f.p[1],H=j.hist??=[];H.push({t,h,p,ax:j.ax,az:j.az});while(H.length&&t-H[0].t>.3)H.shift();const o=H.findLast?.(e=>t-e.t>=.09);
+   if(!AUTO&&!j.noar&&o&&f.ok&&(o.h-h)*m/(t-o.t)>.9&&(o.p-p)*m/(t-o.t)>.7){j.noar={t,base:o.p};j.ax=o.ax;j.az=o.az}
    if(j.noar){j.alturaPulo=clamp((j.noar.base-p)*m,0,.8);if(t-j.noar.t>.9||(t-j.noar.t>.15&&j.alturaPulo<.05))j.noar=null}if(!j.noar)j.alturaPulo=0}
   // adianta a posição ~0,09 s na direção em que a pessoa está indo, para compensar o atraso do vídeo
-  if(!j.noar&&isFinite(x+z)){const X=modoJogo==='duelo'?(x-j.lado*-W/2)*2:x,o=j.pv;if(o&&t-o.t<.3&&t>o.t){const d=t-o.t,k=Math.min(1,d*9);o.vx+=((X-o.x)/d-o.vx)*k;o.vz+=((z-o.z)/d-o.vz)*k;Object.assign(o,{t,x:X,z})}else j.pv={t,x:X,z,vx:0,vz:0};
-    const p=j.pv,ad=v=>Math.abs(v)<.35?0:clamp(v*.09,-.4,.4);j.ax=clamp(X+ad(p.vx),-W-.4,W+.4);j.az=j.lado*clamp(z+ad(p.vz),.6,L)}
+  if(!AUTO){if(!j.noar&&isFinite(x+z)){[x,z]=firme(j,x,z,t);const X=modoJogo==='duelo'?(x-j.lado*-W/2)*2:x,o=j.pv;if(o&&t-o.t<.3&&t>o.t){const d=t-o.t,k=Math.min(1,d*9);o.vx+=((X-o.x)/d-o.vx)*k;o.vz+=((z-o.z)/d-o.vz)*k;Object.assign(o,{t,x:X,z})}else j.pv={t,x:X,z,vx:0,vz:0};
+    const p=j.pv,ad=v=>Math.abs(v)<.35?0:clamp(v*.09,-.4,.4);j.ax=clamp(X+ad(p.vx),-W-.4,W+.4);j.az=j.lado*clamp(z+ad(p.vz),.6,L)}}
   j.bracos=bracosAltos(l);
-  {let a=0;for(const k of'ED'){const d=(m,n)=>Math.hypot(...J[m+k].map((v,i)=>v-J[n+k][i]));a+=(J['q'+k][1]-J['t'+k][1])/Math.max(.1,d('q','j')+d('j','t'))/2}j.agachado=f.ok&&a<.86} // joelhos dobrados
+  if(!AUTO){let a=0;for(const k of'ED'){const d=(m,n)=>Math.hypot(...J[m+k].map((v,i)=>v-J[n+k][i]));a+=(J['q'+k][1]-J['t'+k][1])/Math.max(.1,d('q','j')+d('j','t'))/2}j.agachado=f.ok&&a<.86} // joelhos dobrados
   // tapa: velocidade da mão em relação ao ombro, medida em ~100 ms
   for(const k of'ED'){const h=j.maos[k],q=J['p'+k].map((v,i)=>v-J['o'+k][i]);h.push({t,q});while(h.length>2&&t-h[1].t>.09)h.shift();while(h.length&&t-h[0].t>.35)h.shift();
     const a=h[0],d=t-a.t;if(d<.03)continue;const v=q.map((x,i)=>(x-a.q[i])/d),vel=Math.hypot(...v);
     if((l[IDX['p'+k]].visibility??1)<.35)continue;
-    if(!j.engat[k]&&vel>N.gatilho){j.engat[k]=t;golpe(j,v,k);j.golpe.baixo=j.agachado}
+    if(!j.engat[k]&&vel>N.gatilho){j.engat[k]=t;golpe(j,v,k);j.golpe.baixo=j.agachado;if(AUTO&&j.noar&&j.an.tj<0)j.an.salta(clamp(.3+j.alturaPulo*.6,.35,.65))}
     else if(j.engat[k]){if(j.golpe?.mao===k&&vel>j.golpe.f)Object.assign(j.golpe,{v,f:vel});if(vel<N.gatilho*.6||t-j.engat[k]>.45)j.engat[k]=false}}
 }
 /* ---- Medir a altura andando: braços para cima no fundo do piso, caminhar até a rede ---- */
@@ -1100,18 +1152,25 @@ async function visao(){
    Assim a TV box ou o PC só desenha, e não há vídeo para comprimir e abrir no caminho. */
 let souCam=false,remoto=null;
 const detRemoto={onde:'celular',setOptions:()=>mandaCfg()};
-const mandaCfg=()=>{try{if(remoto?.conn.open)remoto.conn.send({k:'cfg',n:modoJogo==='solo'?2:3,campo,alt,cres,frente,modo:modoJogo,fase:!$('hud').hidden?'jogo':!$('marcar').hidden?'marcar':'espera',video:detector!==detRemoto})}catch{}};
+const mandaCfg=()=>{try{if(remoto?.conn.open)remoto.conn.send({k:'cfg',n:modoJogo==='solo'?1:2,campo,alt,cres,frente,modo:modoJogo,auto:AUTO,passos:PASSOS,fase:!$('hud').hidden?'jogo':!$('marcar').hidden?'marcar':'espera',video:detector!==detRemoto})}catch{}};
 const mostraLeitura=()=>{if(!$('marcar').hidden)desenhaArea();else if(!$('hud').hidden&&performance.now()-miniT>(nivelQ<0?200:90)){miniT=performance.now();desenhaVideo($('mini'),false)}};
 const N4=['x','y','z','visibility'],abre=(v,n)=>{const o=[];for(let i=0;i<33;i++){const p={};for(let k=0;k<n;k++)p[N4[k]]=v[i*n+k];o.push(p)}return o},fecha=(l,n)=>{const v=[];for(const p of l)for(let k=0;k<n;k++)v.push(Math.round((p[N4[k]]??1)*1e4)/1e4);return v};
 function ligaRemoto(conn){remoto={conn,pronto:false};for(const j of[jog,jog2])Object.assign(j,{maos:{E:[],D:[]},engat:{E:false,D:false},hist:[],pv:null,noar:null,alturaPulo:0});mandaCfg();
   conn.on('data',m=>{if(remoto?.conn!==conn)return;
-    if(m.k==='c'){razC=m.a;if(jog.modo!=='camera'||detector!==detRemoto)return;leN++;leMs=lerp(leMs||m.d,m.d,.15);analisa({landmarks:m.p.map(q=>abre(q[0],4)),worldLandmarks:m.p.map(q=>abre(q[1],3))},m.t/1000);mostraLeitura()}
+    if(m.k==='c'){razC=m.a;if(jog.modo!=='camera'||detector!==detRemoto)return;leN++;remoto.n=(remoto.n||0)+1;remoto.ms=lerp(remoto.ms||m.d,m.d,.2);if(remoto.n===12)escolheLeitor();leMs=lerp(leMs||m.d,m.d,.15);analisa({landmarks:m.p.map(q=>abre(q[0],4)),worldLandmarks:m.p.map(q=>abre(q[1],3))},m.t/1000);mostraLeitura()}
     else if(m.k==='pronto')remoto.pronto=true;else if(m.k==='falhou')remoto.falhou=true;
     else if(m.k==='campo'&&Array.isArray(m.campo)&&m.campo.length===4&&convexo(m.campo)){campo=m.campo;alt=clamp(+m.alt||.42,.1,1.2);cres=m.cres;calculaH();jog.esc=jog2.esc=null;try{localStorage.petequinha_campo=JSON.stringify(campo);localStorage.petequinha_alt=alt;localStorage.petequinha_cres=cres??''}catch{}}
     else if(m.k==='cmd'){const b=$({mede:'bMede',joga:'bJogar'}[m.c]);if(b&&!$('marcar').hidden&&!b.disabled)b.click()}})}
+/* Celular simples demora para ler o corpo. Se o PC for bem mais rápido, ele assume a leitura e o celular vira só câmera. */
+async function escolheLeitor(){const R=remoto;if(LEVE||!R||R.ms<70||$('marcar').hidden)return;
+  $('mst').textContent='O celular é um pouco lento; vendo se este aparelho lê mais rápido…';
+  try{await carregaVisao();detector=detRemoto;let tot=0,n=0;for(let i=0;i<60&&!vid.videoWidth;i++)await new Promise(q=>setTimeout(q,100));
+    if(vid.videoWidth)for(let i=0;i<9;i++){const ms=Math.max(ultMs+1,Math.round(performance.now()));ultMs=ms;const a=performance.now();await detLocal.detecta(ms);if(i>2){tot+=performance.now()-a;n++}}
+    if(n&&tot/n<R.ms*.6&&remoto===R&&jog.modo==='camera'){for(const j of[jog,jog2])Object.assign(j,{maos:{E:[],D:[]},engat:{E:false,D:false},hist:[],pv:null,fir:null});detector=detLocal;detLocal.setOptions({numPoses:modoJogo==='solo'?1:2});leMs=tot/n;mandaCfg()}}catch(e){console.warn('leitor',e);detector=detRemoto}
+  if($('mst').textContent.startsWith('O celular é'))$('mst').textContent=''}
 /* Medidor: mostra onde está o atraso e o que fazer */
 let chamadaPC=null,semPlaca=false;try{const g=rend.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');semPlaca=/swiftshader|software|basic render|llvmpipe/i.test(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER))}catch{}
-setInterval(async()=>{const fps=fpsN,le=leN;fpsN=leN=0;if(jog.modo==='mouse'||$('marcar').hidden&&$('hud').hidden)return;let rede=null;
+setInterval(async()=>{const fps=fpsN,le=leN;fpsN=leN=0;lps=lerp(lps||le,le,.5);if(jog.modo==='mouse'||$('marcar').hidden&&$('hud').hidden)return;let rede=null;
   try{(await chamadaPC?.getStats())?.forEach(q=>{if(q.type==='candidate-pair'&&q.nominated&&q.currentRoundTripTime!=null)rede=Math.round(q.currentRoundTripTime*1000)})}catch{}
   const p=[`Jogo ${fps} quadros/s`,`corpo ${le} leituras/s (${Math.round(leMs)} ms${detector===detRemoto?', no celular':''})`];if(rede!=null)p.push(`rede ${rede} ms`);
   const d=semPlaca?'O Chrome está sem placa de vídeo: ative a aceleração gráfica em Configurações > Sistema.':rede>60?'Rede lenta: ponha o celular no mesmo Wi-Fi do jogo e desligue os dados móveis.':fps<28?'Aparelho no limite: escolha Visual Leve ou TV box e feche outras abas.':le<12&&detector?(detector===detRemoto?'Celular lento: feche os outros aplicativos dele e melhore a luz.':'Poucas imagens da câmera: melhore a luz do ambiente e o sinal do Wi-Fi.'):'';
@@ -1121,14 +1180,15 @@ function desenhaVideo(c,edita){
   const w=edita?960:250,h=Math.round(w*RAZ());if(c.width!==w||c.height!==h){c.width=w;c.height=h}
   const g=c.getContext('2d'),e=w/960;if(vid.videoWidth&&vid.readyState>1&&(edita||detector!==detRemoto))g.drawImage(vid,0,0,w,h);else{g.fillStyle='#0b1a26';g.fillRect(0,0,w,h)}
   const T=teto(),poli=q=>{g.beginPath();q.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x*w,y*h));g.closePath()};
-  poli([campo[0],campo[1],T[1],T[0]]);g.fillStyle='#e23b2e2e';g.fill();
+  if(!AUTO){poli([campo[0],campo[1],T[1],T[0]]);g.fillStyle='#e23b2e2e';g.fill();
   g.lineWidth=Math.max(1.5,3*e);g.strokeStyle='#ff6a5c';poli(T);g.stroke();g.beginPath();campo.forEach(([x,y],i)=>{g.moveTo(x*w,y*h);g.lineTo(T[i][0]*w,T[i][1]*h)});g.stroke();
-  poli(campo);g.fillStyle='#ffc62955';g.fill();g.lineWidth=Math.max(2,6*e);g.strokeStyle='#ffc629';g.stroke();
+  poli(campo);g.fillStyle='#ffc62955';g.fill();g.lineWidth=Math.max(2,6*e);g.strokeStyle='#ffc629';g.stroke()}
   const meio=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],escr=(t,x,y,c='#10283b')=>{g.fillStyle=c;g.font='700 '+Math.max(11,22*e)+'px Figtree,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x*w,y*h)};
-  if(modoJogo==='duelo'){const a=meio(campo[0],campo[1]),b=meio(campo[2],campo[3]);g.beginPath();g.moveTo(a[0]*w,a[1]*h);g.lineTo(b[0]*w,b[1]*h);g.stroke();
+  if(modoJogo==='duelo'&&!AUTO){const a=meio(campo[0],campo[1]),b=meio(campo[2],campo[3]);g.beginPath();g.moveTo(a[0]*w,a[1]*h);g.lineTo(b[0]*w,b[1]*h);g.stroke();
     const y=(a[1]+b[1])/2,q=(larg2(campo[0],campo[1])+larg2(campo[2],campo[3]))/8,xm=(a[0]+b[0])/2;escr('Jogador 1',xm+q*frente,y);escr('Jogador 2',xm-q*frente,y)}
   if(agora()-vistoG<.8)gente.forEach(m=>{const l=m.l;g.strokeStyle=modoJogo==='solo'?'#fff':m.l===gente[0].l&&modoJogo==='duelo'&&gente.length===2?'#ffe08a':'#fff';g.lineWidth=Math.max(2,7*e);g.lineCap='round';g.beginPath();for(const[a,b]of OSSOS){g.moveTo(l[a].x*w,l[a].y*h);g.lineTo(l[b].x*w,l[b].y*h)}g.stroke();
     g.fillStyle='#e23b2e';for(const i of[15,16,27,28]){g.beginPath();g.arc(l[i].x*w,l[i].y*h,Math.max(3,11*e),0,7);g.fill()}});
+  if(AUTO)return;
   if(edita)campo.forEach(([x,y])=>{g.beginPath();g.arc(x*w,y*h,15,0,7);g.fillStyle='#fff8e6';g.fill();g.lineWidth=5;g.strokeStyle='#123f63';g.stroke()});
   if(edita){const[x,y]=alca(),X=x*w,Y=Math.max(18,y*h);g.fillStyle='#e23b2e';g.strokeStyle='#fff8e6';g.lineWidth=5;g.beginPath();g.roundRect(X-62,Y-18,124,36,18);g.fill();g.stroke();g.fillStyle='#fff';g.font='700 20px Figtree,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('↕ Altura',X,Y+1);
     if(modoJogo!=='duelo'){const m=campo.reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]);escr('Piso',...m)}
@@ -1137,14 +1197,15 @@ function desenhaVideo(c,edita){
 const redesenha=()=>{if(souCam)desenhaVideo($('areaC'),true);else if(vid.videoWidth||razC)desenhaArea()};
 function desenhaArea(){if($('mst').textContent.startsWith('Esperando'))$('mst').textContent='';desenhaVideo($('area'),true);
   const n=modoJogo==='solo'?1:2,G=agora()-vistoG<.8?gente:[],tem=G.length,ok=G.filter(m=>m.f.ok).length,den=G.filter(m=>dentro(m.f.p)).length;
-  $('c1').textContent=!tem?'Não vejo ninguém: apareça de corpo inteiro':tem<n?'Vejo 1 pessoa, falta a outra':ok<n?'Afaste-se: não vejo seus pés':G.some(m=>m.f.p[1]-m.l[0].y>.86)?'Afaste-se um pouco da câmera':G.some(m=>m.f.p[1]-m.l[0].y<.22)?'Longe demais: chegue mais perto':n>1?'2 pessoas, corpo inteiro':'Corpo inteiro visível';$('c1').classList.toggle('ok',ok>=n);
+  if(AUTO){const v=G.filter(m=>[11,12,15,16].every(i=>(m.l[i].visibility??1)>.4&&m.l[i].y<1.02)).length;$('c1').textContent=!tem?'Não vejo ninguém: fiquem na frente do celular':tem<n?'Vejo 1 pessoa, falta a outra':v<n?'Mostrem os braços: afastem-se um pouco':n>1?'Vejo os dois':'Vejo você';$('c1').classList.toggle('ok',v>=n)}
+  else $('c1').textContent=!tem?'Não vejo ninguém: apareça de corpo inteiro':tem<n?'Vejo 1 pessoa, falta a outra':ok<n?'Afaste-se: não vejo seus pés':G.some(m=>m.f.p[1]-m.l[0].y>.86)?'Afaste-se um pouco da câmera':G.some(m=>m.f.p[1]-m.l[0].y<.22)?'Longe demais: chegue mais perto':n>1?'2 pessoas, corpo inteiro':'Corpo inteiro visível';if(!AUTO)$('c1').classList.toggle('ok',ok>=n);
   $('c2').textContent=den>=n?'Dentro do piso':'Fora do piso: entre na área amarela';$('c2').classList.toggle('ok',den>=n);
   $('c3').textContent=cres?'Altura medida':'Clique em Medir altura';$('c3').classList.toggle('ok',!!cres);
   const tp=agora()-testou<4;$('c4').textContent=tp?'Tapa reconhecido!':'Teste: dê um tapa no ar';$('c4').classList.toggle('ok',tp)}
 /* Desenhar a área com o mouse */
 for(const c of[$('area'),$('areaC')]){let q=null;
  const pt=e=>{const r=c.getBoundingClientRect(),k=Math.min(r.width/c.width,r.height/c.height),w=c.width*k,h=c.height*k;return[clamp((e.clientX-r.left-(r.width-w)/2)/w,0,1),clamp((e.clientY-r.top-(r.height-h)/2)/h,0,1)]};
- c.addEventListener('pointerdown',e=>{const p=pt(e);c.setPointerCapture(e.pointerId);let i=-1,m=.05;campo.forEach((a,k)=>{const d=Math.hypot(a[0]-p[0],(a[1]-p[1])*c.height/c.width);if(d<m){m=d;i=k}});const h=alca(),r=c.height/c.width;if(i<0&&Math.abs(h[0]-p[0])<.08&&Math.abs(Math.max(18/c.height,h[1])-p[1])*r<.04)i=9;q={i,p}});
+ c.addEventListener('pointerdown',e=>{const p=pt(e);if(AUTO)return;c.setPointerCapture(e.pointerId);let i=-1,m=.05;campo.forEach((a,k)=>{const d=Math.hypot(a[0]-p[0],(a[1]-p[1])*c.height/c.width);if(d<m){m=d;i=k}});const h=alca(),r=c.height/c.width;if(i<0&&Math.abs(h[0]-p[0])<.08&&Math.abs(Math.max(18/c.height,h[1])-p[1])*r<.04)i=9;q={i,p}});
  c.addEventListener('pointermove',e=>{if(!q)return;const p=pt(e);let n;
    if(q.i===9){alt=clamp((campo[0][1]+campo[1][1])/2-p[1],.1,1.2);jog.esc=jog2.esc=null;redesenha();return}
    if(q.i>=0){n=campo.map(a=>[...a]);n[q.i]=p}
@@ -1156,14 +1217,15 @@ calculaH();
 $('lado').onchange=e=>{frente=+e.target.value;calculaH();jog.suave=jog2.suave=null;mandaCfg()};
 
 async function irMarcar(stream){
+  leMov();$('bCampo').textContent=$('mov').value!=='corpo'?'Ver câmera':'Remarcar campo';$('mTit').textContent=AUTO?'Prontos para jogar?':'Marque o piso e a altura';$('mAuto').hidden=!AUTO;$('mAuto').innerHTML=PASSOS?'Deixe o celular <b>deitado</b> e fique no <b>meio do seu espaço</b>, de frente para ele, aparecendo da cabeça até a cintura (ou mais). Esse será o meio da quadra. Depois <b>ande para os lados, para a frente e para trás</b>: o boneco vai junto. Chegue no círculo e dê o tapa quando o anel branco fechar.':'Fiquem em pé de frente para o celular, a uns 2 metros. O boneco corre sozinho até a peteca: <b>é só dar o tapa quando o anel branco fechar.</b>';for(const i of['mPiso','mLado','c2','c3','bMede'])$(i).hidden=AUTO;if(AUTO)frente=1;
   fluxo=stream;vid.srcObject=stream;jog.modo='camera';if($('qual').value==='auto'&&nivelQ>1){soma=quadros=0;qualidade(1)}N=NIVEIS[+$('nivel').value];testou=0;med=null;gente=[];arruma();mostra('marcar');partida.est='abertura';partida.pausa=null;bola.ativo=false;
   vid.play().catch(()=>{});
   $('bJogar').disabled=$('bMede').disabled=true;const sala0=peer,saiu=()=>jog.modo!=='camera'||peer!==sala0;
-  $('mst').textContent=peer?'O celular está carregando a leitura do corpo (só demora na primeira vez)…':'Carregando a leitura do corpo (só demora na primeira vez)…';$('dedo').hidden=!peer;mandaCfg();
+  $('mst').textContent=peer?'O celular está carregando a leitura do corpo (só demora na primeira vez)…':'Carregando a leitura do corpo (só demora na primeira vez)…';$('dedo').hidden=!peer||AUTO;mandaCfg();
   try{let ok=false;
     if(peer){for(let i=0;i<200&&!ok&&!remoto?.falhou;i++){ok=!!remoto?.pronto;if(!ok)await new Promise(q=>setTimeout(q,250));if(saiu())return}}
     if(ok)detector=detRemoto;else{if(peer)$('mst').textContent='O celular não conseguiu ler o corpo; vou ler por aqui…';razC=null;await carregaVisao();if(saiu())return;detector=detLocal}
-    $('mst').textContent=vid.videoWidth||razC?'':'Esperando a imagem da câmera…';$('bJogar').disabled=$('bMede').disabled=false;detector.setOptions({numPoses:modoJogo==='solo'?2:3});mandaCfg();if(teclado)$('bMede').focus()}
+    $('mst').textContent=vid.videoWidth||razC?'':'Esperando a imagem da câmera…';$('bJogar').disabled=$('bMede').disabled=false;detector.setOptions({numPoses:modoJogo==='solo'?1:2});mandaCfg();if(teclado)$('bMede').focus()}
   catch(e){console.error(e);$('mst').textContent='Não consegui carregar a leitura do corpo. Confira a internet e tente de novo.'}}
 $('bMede').onclick=()=>{audio();if(med){med=null;speechSynthesis?.cancel();$('bMede').textContent='Medir altura';return}
   med={am:[],corta:0,aviso:''};$('bMede').textContent='Cancelar medição';etapa('fundo')};
@@ -1207,14 +1269,14 @@ let canal=null,cfgCam=null;const envia=o=>{try{if(canal?.open)canal.send(o)}catc
 function envioVideo(){ // o vídeo só serve para a tela de marcação; durante o jogo ele para, a não ser que o outro lado precise ler o corpo
   const pc=chamada?.peerConnection,q=pc?.getSenders().find(x=>x===envioVideo.s||x.track?.kind==='video');if(!q)return;envioVideo.s=q;const alto=!detLocal||cfgCam?.video,quer=alto||cfgCam?.fase!=='jogo';q.replaceTrack(quer?camS.getVideoTracks()[0]:null).catch(()=>{});
   try{const p=q.getParameters();p.degradationPreference='maintain-framerate';for(const e of p.encodings||[]){e.maxBitrate=alto?2.5e6:7e5;e.maxFramerate=alto?30:15;e.scaleResolutionDownBy=alto?1:1.5}q.setParameters(p).catch(()=>{})}catch{}}
-async function lacoCam(){requestAnimationFrame(lacoCam);if(lendo||!detLocal||vid.readyState<2||!vid.videoWidth||!(temVFC?quadroNovo:vid.currentTime!==ultTempo))return;
+async function lacoCam(){requestAnimationFrame(lacoCam);if(lendo||!detLocal||cfgCam?.video||vid.readyState<2||!vid.videoWidth||!(temVFC?quadroNovo:vid.currentTime!==ultTempo))return;
   quadroNovo=false;ultTempo=vid.currentTime;const ms=Math.max(ultMs+1,Math.round(performance.now()));ultMs=ms;lendo=true;
   try{const r=await detLocal.detecta(ms);envia({k:'c',t:ms,d:Math.round(performance.now()-ms),a:vid.videoHeight/vid.videoWidth,p:r.landmarks.map((l,i)=>[fecha(l,4),fecha(r.worldLandmarks[i],3)])});
     if(cfgCam?.fase!=='jogo'){gente=r.landmarks.map(l=>({l,f:pesDe(l)}));vistoG=agora();redesenha()}}catch(e){console.warn('visao',e)}
   lendo=false}
-function recebeCfg(m){if(m?.k!=='cfg')return;const antes=cfgCam;cfgCam=m;modoJogo=m.modo;frente=m.frente;if(Array.isArray(m.campo)){campo=m.campo;alt=m.alt;cres=m.cres;calculaH()}if(antes?.n!==m.n)detLocal?.setOptions({numPoses:m.n});
-  const jogo=m.fase==='jogo';$('areaC').hidden=$('cv').hidden=jogo;$('cBot').hidden=m.fase!=='marcar'||m.video&&!!detLocal;envioVideo();
-  if(detLocal)camst(jogo?'Jogando! Deixe o celular parado aqui, de preferência no carregador.':m.fase==='marcar'?'Arraste com o dedo para marcar o piso no chão. Depois afaste-se.':'Conectado! Apoie o celular deitado, mostrando você da cabeça aos pés.')}
+function recebeCfg(m){if(m?.k!=='cfg')return;const antes=cfgCam;cfgCam=m;modoJogo=m.modo;frente=m.frente;AUTO=!!m.auto;PASSOS=!!m.passos;if(Array.isArray(m.campo)){campo=m.campo;alt=m.alt;cres=m.cres;calculaH()}if(antes?.n!==m.n)detLocal?.setOptions({numPoses:m.n});
+  const jogo=m.fase==='jogo';$('cv').hidden=jogo;$('areaC').hidden=jogo||m.video;$('cMede').hidden=AUTO;$('cBot').hidden=m.fase!=='marcar';envioVideo();
+  if(detLocal)camst(jogo?'Jogando! Deixe o celular parado aqui, de preferência no carregador.':m.fase==='marcar'?(PASSOS&&AUTO?'Apoie o celular DEITADO (na horizontal), de frente para você, mostrando da cabeça até a cintura e com espaço dos dois lados.':AUTO?'Apoie o celular em pé, de frente para vocês, mostrando da cabeça até a cintura pelo menos.':m.video?'Marque o piso na tela do jogo. Depois afaste-se.':'Arraste com o dedo para marcar o piso no chão. Depois afaste-se.'):'Conectado! Apoie o celular deitado, mostrando você da cabeça aos pés.')}
 function chama(){
   const eu=++vez;clearTimeout(chama.t);const denovo=ms=>{clearTimeout(chama.t);chama.t=setTimeout(()=>{if(eu===vez)chama()},ms)};
   try{chamada?.close();canal?.close()}catch{}
